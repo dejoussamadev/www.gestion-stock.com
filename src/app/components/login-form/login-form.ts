@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import {UserSession} from '../../dtos/user-session.dto';
-import {Auth} from '../../services/auth';
+import {AuthService} from '../../services/auth.service';
 import {Router} from '@angular/router';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {User} from '../../dtos/user.dto';
 
 @Component({
   selector: 'app-login-form',
@@ -12,7 +13,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 })
 export class LoginForm {
   userSession! :UserSession
-  constructor(private _authService : Auth,private _router:Router) { }
+  constructor(private _authService : AuthService, private _router:Router) { }
 
   ngOnInit(): void {
   }
@@ -22,9 +23,9 @@ export class LoginForm {
   })
   invalidLogin!: boolean;
   login(){
-    const user = {
-      email : this.form.get("email")?.value,
-      password : this.form.get("password")?.value
+    const user: User = {
+      email : this.form.get("email")?.value ??  "",
+      password : this.form.get("password")?.value ?? ""
     }
     this._authService.login(user).subscribe(response =>{
       console.log(response)

@@ -8,6 +8,8 @@ import { Register } from './views/register/register';
 import { RegisterForm } from './components/register-form/register-form';
 import { LoginForm } from './components/login-form/login-form';
 import {ReactiveFormsModule} from '@angular/forms';
+import { UsersList } from './views/users-list/users-list';
+import { UserDetails } from './components/user-details/user-details';
 
 @NgModule({
   declarations: [
@@ -15,7 +17,9 @@ import {ReactiveFormsModule} from '@angular/forms';
     Login,
     Register,
     RegisterForm,
-    LoginForm
+    LoginForm,
+    UsersList,
+    UserDetails
   ],
   imports: [
     BrowserModule,

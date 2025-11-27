@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import {UserSession} from '../dtos/user-session.dto';
 import {HttpClient} from '@angular/common/http';
 import {Router} from '@angular/router';
-import {User} from './user';
 import {environment} from '../../environments/environment';
+import {User} from '../dtos/user.dto';
 
 @Injectable({
   providedIn: 'root',
 })
-export class Auth {
+export class AuthService {
   user!: UserSession;
   constructor(private http: HttpClient, private _router: Router) {
   }
