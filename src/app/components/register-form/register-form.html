@@ -1,0 +1,42 @@
+<form [formGroup]="form" class="space-y-6">
+  <div>
+    <label for="cin" class="block text-sm font-medium text-neutral-600"> CIN </label>
+    <div class="mt-1">
+      <input id="cin" formControlName="cin" name="cin" type="text" autocomplete="cin" required="" placeholder="Your CIN" class="inputClass">
+    </div>
+  </div>
+  <div>
+    <label for="fullName" class="block text-sm font-medium text-neutral-600"> Full Name </label>
+    <div class="mt-1">
+      <input id="fullName" formControlName="fullName" name="fullName" type="text" autocomplete="fullName" required=""
+             placeholder="Your full name" class="inputClass">
+    </div>
+  </div>
+  <div>
+    <label for="email" class="block text-sm font-medium text-neutral-600"> Email address </label>
+    <div class="mt-1">
+      <input id="email" formControlName="email" name="email" type="email" autocomplete="email" placeholder="Your Email"
+             class="inputClass">
+    </div>
+  </div>
+  <div>
+    <label for="age" class="block text-sm font-medium text-neutral-600"> Age </label>
+    <div class="mt-1">
+      <input id="age" name="age" formControlName="age" type="number" autocomplete="age" required="" placeholder="Your age"
+             class="inputClass">
+    </div>
+  </div>
+  <div class="space-y-1">
+    <label for="password" class="block text-sm font-medium text-neutral-600"> Password </label>
+    <div class="mt-1">
+      <input id="password" formControlName="password" name="password" type="password" autocomplete="current-password" required=""
+             placeholder="Your Password" class="inputClass">
+    </div>
+  </div>
+  <div>
+    <button type="submit" class="submitButton" (click)="register()"> Register </button>
+    <div class="w-full flex justify-center py-2">
+      <a href="#" class="font-medium text-blue-600 hover:text-blue-500" [routerLink]="['/login']"> Login </a>
+    </div>
+  </div>
+</form>

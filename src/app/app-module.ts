@@ -3,14 +3,24 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { Login } from './views/login/login';
+import { Register } from './views/register/register';
+import { RegisterForm } from './components/register-form/register-form';
+import { LoginForm } from './components/login-form/login-form';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
-    App
+    App,
+    Login,
+    Register,
+    RegisterForm,
+    LoginForm
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    ReactiveFormsModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
